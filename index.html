@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>منوی اسکوپ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --espresso:#17100c;
+  --roast:#221812;
+  --bean:#34261c;
+  --crema:#f1e4d0;
+  --latte:#b8a189;
+  --honey:#d4a96a;
+  --mocha:#8a5a3b;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--espresso);
+  color:var(--crema);
+  font-family:"Vazirmatn",Tahoma,sans-serif;
+  line-height:1.8;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ---------- Header ---------- */
+.hero{
+  position:relative;
+  overflow:hidden;
+  text-align:center;
+  padding:64px 20px 40px;
+  background:
+    radial-gradient(ellipse at 50% 0%, #3a2619 0%, transparent 65%),
+    var(--espresso);
+}
+/* the one memorable thing: a coffee-cup ring stain behind the title */
+.hero::before,
+.hero::after{
+  content:"";
+  position:absolute;
+  left:50%;
+  top:50%;
+  border-radius:50%;
+  pointer-events:none;
+}
+.hero::before{
+  width:280px;height:280px;
+  transform:translate(-50%,-52%);
+  border:10px solid rgba(212,169,106,.13);
+  box-shadow:inset 0 0 0 3px rgba(212,169,106,.06), 0 0 0 6px rgba(212,169,106,.05);
+}
+.hero::after{
+  width:300px;height:300px;
+  transform:translate(-47%,-50%) rotate(20deg);
+  border:3px solid transparent;
+  border-top-color:rgba(212,169,106,.12);
+  border-left-color:rgba(212,169,106,.08);
+}
+.hero > *{position:relative;z-index:1}
+.hero h1{
+  font-family:"Lalezar","Vazirmatn",Tahoma,sans-serif;
+  font-weight:400;
+  font-size:clamp(3.2rem,12vw,5.6rem);
+  line-height:1.2;
+  color:var(--crema);
+  letter-spacing:0;
+  text-shadow:0 2px 0 var(--mocha), 0 10px 30px rgba(0,0,0,.5);
+}
+.hero p{
+  margin-top:6px;
+  color:var(--latte);
+  font-weight:300;
+  font-size:1.05rem;
+}
+.hero small{
+  display:block;
+  margin-top:18px;
+  color:var(--honey);
+  font-size:.85rem;
+}
+
+/* ---------- Tabs (pure CSS, no JavaScript) ---------- */
+.menu > input{
+  position:absolute;
+  opacity:0;
+  pointer-events:none;
+}
+.tabs{
+  position:sticky;
+  top:0;
+  z-index:10;
+  display:flex;
+  gap:8px;
+  overflow-x:auto;
+  padding:12px 16px;
+  background:rgba(23,16,12,.92);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--bean);
+  scrollbar-width:none;
+}
+.tabs::-webkit-scrollbar{display:none}
+@media (min-width:760px){.tabs{justify-content:center}}
+.tabs label{
+  flex:0 0 auto;
+  cursor:pointer;
+  padding:8px 18px;
+  border-radius:999px;
+  border:1px solid var(--bean);
+  background:var(--roast);
+  color:var(--latte);
+  font-size:.95rem;
+  font-weight:500;
+  white-space:nowrap;
+  transition:background .2s,color .2s,border-color .2s;
+}
+.tabs label:hover{border-color:var(--mocha);color:var(--crema)}
+
+#t1:checked ~ .tabs label[for="t1"],
+#t2:checked ~ .tabs label[for="t2"],
+#t3:checked ~ .tabs label[for="t3"],
+#t4:checked ~ .tabs label[for="t4"],
+#t5:checked ~ .tabs label[for="t5"],
+#t6:checked ~ .tabs label[for="t6"]{
+  background:var(--honey);
+  border-color:var(--honey);
+  color:#26170d;
+  font-weight:700;
+}
+#t1:focus-visible ~ .tabs label[for="t1"],
+#t2:focus-visible ~ .tabs label[for="t2"],
+#t3:focus-visible ~ .tabs label[for="t3"],
+#t4:focus-visible ~ .tabs label[for="t4"],
+#t5:focus-visible ~ .tabs label[for="t5"],
+#t6:focus-visible ~ .tabs label[for="t6"]{
+  outline:2px solid var(--crema);
+  outline-offset:3px;
+}
+
+/* ---------- Panels ---------- */
+.panels{
+  max-width:980px;
+  margin:0 auto;
+  padding:36px 20px 24px;
+}
+.panel{display:none}
+#t1:checked ~ .panels #p1,
+#t2:checked ~ .panels #p2,
+#t3:checked ~ .panels #p3,
+#t4:checked ~ .panels #p4,
+#t5:checked ~ .panels #p5,
+#t6:checked ~ .panels #p6{
+  display:block;
+  animation:rise .35s ease-out;
+}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.panel header{
+  margin-bottom:26px;
+  padding-bottom:16px;
+  border-bottom:1px solid var(--bean);
+}
+.panel h2{
+  font-family:"Lalezar","Vazirmatn",Tahoma,sans-serif;
+  font-weight:400;
+  font-size:2.1rem;
+  line-height:1.4;
+  color:var(--honey);
+}
+.panel header p{color:var(--latte);font-weight:300}
+
+.items{
+  list-style:none;
+  display:grid;
+  grid-template-columns:1fr;
+  gap:22px 48px;
+}
+@media (min-width:760px){.items{grid-template-columns:1fr 1fr}}
+
+.item .row{
+  display:flex;
+  align-items:baseline;
+  gap:10px;
+}
+.item h3{
+  font-size:1.08rem;
+  font-weight:700;
+  color:var(--crema);
+}
+.item .dots{
+  flex:1;
+  min-width:20px;
+  border-bottom:2px dotted var(--mocha);
+  opacity:.7;
+  transform:translateY(-4px);
+}
+.item .price{
+  font-weight:700;
+  color:var(--honey);
+  font-size:1.05rem;
+  white-space:nowrap;
+}
+.item p{
+  color:var(--latte);
+  font-size:.9rem;
+  font-weight:300;
+  margin-top:2px;
+  max-width:36ch;
+}
+
+/* two sizes on one line */
+.sizes{display:flex;gap:16px}
+.sizes small{color:var(--latte);font-weight:300;font-size:.75rem;margin-inline-end:5px}
+.pick{
+  display:inline-block;
+  margin-right:8px;
+  padding:0 9px;
+  border:1px solid var(--honey);
+  border-radius:999px;
+  color:var(--honey);
+  font-size:.72rem;
+  font-weight:500;
+  vertical-align:middle;
+}
+
+/* ---------- Footer ---------- */
+footer{
+  max-width:980px;
+  margin:20px auto 0;
+  padding:26px 20px 48px;
+  border-top:1px solid var(--bean);
+  text-align:center;
+  color:var(--latte);
+  font-size:.9rem;
+  font-weight:300;
+}
+footer strong{color:var(--crema);font-weight:500}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .panel{animation:none !important}
+  .tabs label{transition:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <h1>اسکوپ</h1>
+  <p>قهوه، بستنی و اسنک</p>
+</header>
+
+<div class="menu">
+  <input type="radio" name="cat" id="t1" checked>
+  <input type="radio" name="cat" id="t2">
+  <input type="radio" name="cat" id="t3">
+  <input type="radio" name="cat" id="t4">
+  <input type="radio" name="cat" id="t5">
+  <input type="radio" name="cat" id="t6">
+
+  <nav class="tabs" aria-label="دسته‌بندی منو">
+    <label for="t1">☕ قهوه</label>
+    <label for="t2">🧊 قهوه سرد و ویژه</label>
+    <label for="t3">🫘 دانه‌ی قهوه</label>
+    <label for="t4">🍊 آبمیوه و شیر میوه</label>
+    <label for="t5">🍨 بستنی</label>
+    <label for="t6">🍟 خوراکی</label>
+  </nav>
+
+  <main class="panels">
+
+    <section class="panel" id="p1">
+      <header>
+        <h2>قهوه</h2>
+        <p>با دانه‌ی دلخواه شما دم می‌شود</p>
+      </header>
+      <ul class="items">
+        <li class="item"><div class="row"><h3>اسپرسو</h3><span class="dots"></span><span class="price">۰</span></div><p>تک‌شات غلیظ با کرمای طلایی</p></li>
+        <li class="item"><div class="row"><h3>دابل اسپرسو</h3><span class="dots"></span><span class="price">۰</span></div><p>دو شات اسپرسو</p></li>
+        <li class="item"><div class="row"><h3>آمریکانو</h3><span class="dots"></span><span class="price">۰</span></div><p>اسپرسو با آب داغ، ملایم و روان</p></li>
+        <li class="item"><div class="row"><h3>لاته</h3><span class="dots"></span><span class="price">۰</span></div><p>اسپرسو و شیر بخارداده با فوم نرم</p></li>
+        <li class="item"><div class="row"><h3>کاپوچینو</h3><span class="dots"></span><span class="price">۰</span></div><p>اسپرسو، شیر و فوم غلیظ</p></li>
+        <li class="item"><div class="row"><h3>فلت وایت</h3><span class="dots"></span><span class="price">۰</span></div><p>اسپرسو و شیر ابریشمی</p></li>
+        <li class="item"><div class="row"><h3>ماکیاتو</h3><span class="dots"></span><span class="price">۰</span></div><p>اسپرسو با کمی فوم شیر</p></li>
+        <li class="item"><div class="row"><h3>موکا</h3><span class="dots"></span><span class="price">۰</span></div><p>اسپرسو، شکلات و شیر</p></li>
+        <li class="item"><div class="row"><h3>قهوه ترک</h3><span class="dots"></span><span class="price">۰</span></div><p>روی حرارت ملایم</p></li>
+        <li class="item"><div class="row"><h3>وی ۶۰</h3><span class="dots"></span><span class="price">۰</span></div><p>دم‌آوری دستی</p></li>
+        <li class="item"><div class="row"><h3>هات چاکلت</h3><span class="dots"></span><span class="price">۰</span></div><p>شکلات تلخ و شیر داغ</p></li>
+      </ul>
+    </section>
+
+    <section class="panel" id="p2">
+      <header>
+        <h2>قهوه سرد و ویژه</h2>
+        <p>یخ‌دار، خامه‌ای و خاص</p>
+      </header>
+      <ul class="items">
+        <li class="item"><div class="row"><h3>آیس لاته</h3><span class="dots"></span><span class="price">۰</span></div><p>اسپرسو، شیر سرد و یخ</p></li>
+        <li class="item"><div class="row"><h3>آیس آمریکانو</h3><span class="dots"></span><span class="price">۰</span></div><p>اسپرسو روی یخ</p></li>
+        <li class="item"><div class="row"><h3>آیس موکا</h3><span class="dots"></span><span class="price">۰</span></div><p>اسپرسو، شکلات و شیر سرد</p></li>
+        <li class="item"><div class="row"><h3>کلد برو</h3><span class="dots"></span><span class="price">۰</span></div><p>دم‌آوری سرد، نرم و کم‌اسید</p></li>
+        <li class="item"><div class="row"><h3>دالگونا <span class="pick">پیشنهاد ما</span></h3><span class="dots"></span><span class="price">۰</span></div><p>کف قهوه‌ی شلاقی روی شیر سرد</p></li>
+        <li class="item"><div class="row"><h3>آفوگاتو</h3><span class="dots"></span><span class="price">۰</span></div><p>بستنی وانیلی و یک شات اسپرسو داغ</p></li>
+        <li class="item"><div class="row"><h3>فراپه</h3><span class="dots"></span><span class="price">۰</span></div><p>قهوه‌ی یخ‌خرد با خامه</p></li>
+      </ul>
+    </section>
+
+    <section class="panel" id="p3">
+      <header>
+        <h2>دانه‌ی قهوه</h2>
+        <p>نوع دانه را موقع سفارش انتخاب کنید</p>
+      </header>
+      <ul class="items">
+        <li class="item"><div class="row"><h3>پرا سبز</h3><span class="dots"></span><span class="price">۰</span></div></li>
+        <li class="item"><div class="row"><h3>بوربن</h3><span class="dots"></span><span class="price">۰</span></div></li>
+        <li class="item"><div class="row"><h3>کرم</h3><span class="dots"></span><span class="price">۰</span></div></li>
+        <li class="item"><div class="row"><h3>آبی</h3><span class="dots"></span><span class="price">۰</span></div></li>
+        <li class="item"><div class="row"><h3>قرمز</h3><span class="dots"></span><span class="price">۰</span></div></li>
+        <li class="item"><div class="row"><h3>میکس ۸۰ / ۲۰</h3><span class="dots"></span><span class="price">۰</span></div></li>
+        <li class="item"><div class="row"><h3>میکس ۵۰ / ۵۰</h3><span class="dots"></span><span class="price">۰</span></div></li>
+        <li class="item"><div class="row"><h3>۱۰۰٪ عربیکا</h3><span class="dots"></span><span class="price">۰</span></div><p>عربیکا خالص</p></li>
+      </ul>
+    </section>
+
+    <section class="panel" id="p4">
+      <header>
+        <h2>آبمیوه و شیر میوه</h2>
+        <p>تازه و خنک</p>
+      </header>
+      <ul class="items">
+        <li class="item"><div class="row"><h3>شیر موز</h3><span class="dots"></span><span class="price">۰</span></div><p>موز و شیر تازه</p></li>
+        <li class="item"><div class="row"><h3>شیر انبه</h3><span class="dots"></span><span class="price">۰</span></div><p>انبه و شیر تازه</p></li>
+        <li class="item"><div class="row"><h3>شیر توت‌فرنگی</h3><span class="dots"></span><span class="price">۰</span></div><p>توت‌فرنگی و شیر تازه</p></li>
+        <li class="item"><div class="row"><h3>آب هویج</h3><span class="dots"></span><span class="price">۰</span></div><p>تازه‌گیری‌شده</p></li>
+        <li class="item"><div class="row"><h3>آب پرتقال</h3><span class="dots"></span><span class="price">۰</span></div><p>تازه‌گیری‌شده</p></li>
+        <li class="item"><div class="row"><h3>عصاره زنجبیل</h3><span class="dots"></span><span class="price">۰</span></div><p>تند و گرم‌کننده</p></li>
+      </ul>
+    </section>
+
+    <section class="panel" id="p5">
+      <header>
+        <h2>بستنی</h2>
+        <p>قیمت هر اسکوپ</p>
+      </header>
+      <ul class="items">
+        <li class="item"><div class="row"><h3>وانیلی</h3><span class="dots"></span><span class="price">۰</span></div></li>
+        <li class="item"><div class="row"><h3>شکلاتی</h3><span class="dots"></span><span class="price">۰</span></div></li>
+        <li class="item"><div class="row"><h3>توت‌فرنگی</h3><span class="dots"></span><span class="price">۰</span></div></li>
+        <li class="item"><div class="row"><h3>قهوه</h3><span class="dots"></span><span class="price">۰</span></div></li>
+      </ul>
+    </section>
+
+    <section class="panel" id="p6">
+      <header>
+        <h2>اسنک</h2>
+        <p>کوچک یا بزرگ، هر چه دوست دارید</p>
+      </header>
+      <ul class="items">
+        <li class="item"><div class="row"><h3>ذرت</h3><span class="dots"></span><span class="price sizes"><span><small>کوچک</small>۰</span><span><small>بزرگ</small>۰</span></span></div><p>داغ و با چاشنی</p></li>
+        <li class="item"><div class="row"><h3>سیب‌زمینی</h3><span class="dots"></span><span class="price sizes"><span><small>کوچک</small>۰</span><span><small>بزرگ</small>۰</span></span></div><p>سرخ‌کرده و ترد</p></li>
+        <li class="item"><div class="row"><h3>سیب‌زمینی ویژه <span class="pick">پیشنهاد ما</span></h3><span class="dots"></span><span class="price sizes"><span><small>کوچک</small>۰</span><span><small>بزرگ</small>۰</span></span></div><p>با مخلفات مخصوص</p></li>
+        <li class="item"><div class="row"><h3>سمبوسه</h3><span class="dots"></span><span class="price">۰</span></div><p>ترد و داغ</p></li>
+      </ul>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <p><strong>آدرس:</strong></p>
+</footer>
+
+</body>
+</html>
